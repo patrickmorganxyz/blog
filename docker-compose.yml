@@ -1,0 +1,17 @@
+services:
+  quartz:
+    image: node:20-slim
+    container_name: patrickmorgan-blog
+    # Replace with your actual user UID/GID or use environment variables
+    user: "1000:1000" 
+    working_dir: /usr/src/app
+    volumes:
+      # Mount the whole root so Quartz can see quartz.config.ts and the quartz/ folder
+      - .:/usr/src/app
+    # We use the -d and -o flags to be explicit about where things are
+    command: >
+      sh -c "npm install && 
+             npx quartz build --directory ./content --output ./public --serve --port 3005"
+    ports:
+      - "3005:3005"
+    restart: unless-stopped

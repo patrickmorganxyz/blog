@@ -1,0 +1,8 @@
+[
+  {
+    "id": "rebuild-blog",
+    "execute-command": "/var/www/patrickmorgan/bin/rebuild.sh",
+    "command-working-directory": "/var/www/patrickmorgan",
+    "response-message": "ShardPi: Rebuild triggered."
+  }
+]

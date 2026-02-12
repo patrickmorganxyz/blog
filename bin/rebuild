@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+TARGET="/var/www/patrickmorgan"
+cd "$TARGET" || exit
+
+echo "--- Rebuild Triggered (Branch: master) ---"
+
+# Use the verified port 2224 and deploy key
+export GIT_SSH_COMMAND="ssh -i ~/.ssh/id_blog_deploy -p 2224 -o StrictHostKeyChecking=no"
+
+# Update from master
+git fetch origin
+git reset --hard origin/master
+
+# Build with Quartz
+npx quartz build
+
+echo "--- Build Finished at $(date) ---"

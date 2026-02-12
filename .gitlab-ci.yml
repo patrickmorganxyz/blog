@@ -1,0 +1,23 @@
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  image: node:22-alpine
+  script:
+    - npm install
+    - npx quartz build
+  artifacts:
+    paths:
+      - public/
+
+deploy:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache rsync openssh-client
+  script:
+    - rsync -av --delete public/ /target_web_dir/
+  only:
+    - main
